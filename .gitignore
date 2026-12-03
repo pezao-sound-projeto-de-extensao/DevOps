@@ -27,3 +27,6 @@ terraform.tfvars
 hosts.ini
 **/group_vars/*
 !**/group_vars/.gitkeep
+
+cliente/dist/
+cliente/.env
