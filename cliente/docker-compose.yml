@@ -1,0 +1,59 @@
+name: stockflow
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina MYSQL_ROOT_PASSWORD no .env}
+      MYSQL_DATABASE: stockflow
+      MYSQL_USER: stockflow
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina MYSQL_PASSWORD no .env}
+      TZ: America/Sao_Paulo
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -ustockflow -p\"$$MYSQL_PASSWORD\" -e 'SELECT 1 FROM stockflow.usuarios LIMIT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  backend:
+    image: stockflow-backend:cliente
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod,cliente
+      DB_HOST: mysql
+      DB_USERNAME: stockflow
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      CORS: ${URL_SISTEMA:-http://localhost}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-nao-responda@stockflow.local}
+      TZ: America/Sao_Paulo
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50
+    volumes:
+      - arquivos:/data/arquivos
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  web:
+    image: stockflow-web:cliente
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: /api
+    ports:
+      - "${PORTA:-80}:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:
+  arquivos:

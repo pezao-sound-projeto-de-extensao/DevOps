@@ -233,3 +233,9 @@ variable "otel_endpoint_ip" {
   type        = string
   default     = "10.0.2.120"
 }
+
+variable "cache_node_type" {
+  description = "Tipo do nó do ElastiCache (Redis) usado como cache da API."
+  type        = string
+  default     = "cache.t3.micro"
+}
