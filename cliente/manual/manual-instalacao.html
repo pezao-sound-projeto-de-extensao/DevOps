@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>StockFlow — Manual de instalação local</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm 18mm; }
+  :root {
+    --tinta: #1d2433;
+    --suave: #5b6475;
+    --linha: #d9dde5;
+    --fundo: #f4f6f9;
+    --marca: #1f5fbf;
+    --atencao: #b4540a;
+    --atencao-fundo: #fff4e8;
+    --dica: #1f7a4d;
+    --dica-fundo: #ebf7f0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: var(--tinta);
+    background: #fff;
+  }
+  .pagina { max-width: 180mm; margin: 0 auto; }
+  h1, h2, h3 { line-height: 1.25; color: var(--tinta); }
+  h2 {
+    font-size: 16pt;
+    margin: 0 0 10pt;
+    padding-bottom: 5pt;
+    border-bottom: 2px solid var(--marca);
+    break-after: avoid;
+  }
+  h2 .num { color: var(--marca); margin-right: 6pt; }
+  h3 { font-size: 12pt; margin: 16pt 0 6pt; break-after: avoid; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  section { break-before: page; }
+  section.continua { break-before: auto; margin-top: 22pt; }
+  code, .cmd {
+    font-family: Consolas, "Noto Sans Mono", "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: 9.5pt;
+  }
+  code { background: var(--fundo); padding: 0 3pt; border-radius: 3px; }
+  .cmd {
+    display: block;
+    background: #1d2433;
+    color: #f1f3f7;
+    padding: 7pt 10pt;
+    border-radius: 5px;
+    margin: 4pt 0 10pt;
+    white-space: pre-wrap;
+    word-break: break-all;
+    break-inside: avoid;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 12pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 1px solid var(--linha); }
+  th { background: var(--fundo); font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; color: var(--suave); }
+  .caixa { border-left: 4px solid; border-radius: 4px; padding: 7pt 10pt; margin: 8pt 0 12pt; break-inside: avoid; }
+  .caixa strong:first-child { display: block; margin-bottom: 2pt; }
+  .atencao { border-color: var(--atencao); background: var(--atencao-fundo); }
+  .atencao strong:first-child { color: var(--atencao); }
+  .dica { border-color: var(--dica); background: var(--dica-fundo); }
+  .dica strong:first-child { color: var(--dica); }
+  .passos { counter-reset: passo; list-style: none; padding-left: 0; }
+  .passos > li { counter-increment: passo; position: relative; padding-left: 26pt; margin-bottom: 7pt; }
+  .passos > li::before {
+    content: counter(passo);
+    position: absolute; left: 0; top: 0;
+    width: 17pt; height: 17pt; border-radius: 50%;
+    background: var(--marca); color: #fff;
+    font-size: 9pt; font-weight: 700; text-align: center; line-height: 17pt;
+  }
+  .tecla { font-family: inherit; font-size: 9pt; border: 1px solid var(--linha); border-bottom-width: 2px; border-radius: 3px; padding: 0 4pt; background: #fff; }
+  .capa { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .capa .topo { border-top: 8px solid var(--marca); padding-top: 40mm; }
+  .capa .produto { font-size: 13pt; letter-spacing: .25em; text-transform: uppercase; color: var(--marca); font-weight: 700; margin: 0 0 6pt; }
+  .capa h1 { font-size: 30pt; margin: 0 0 10pt; }
+  .capa .sub { font-size: 13pt; color: var(--suave); max-width: 130mm; }
+  .capa .rodape { border-top: 1px solid var(--linha); padding-top: 8pt; color: var(--suave); font-size: 9.5pt; display: flex; justify-content: space-between; }
+  .sumario ol { list-style: none; padding: 0; counter-reset: item; }
+  .sumario li { counter-increment: item; display: flex; gap: 8pt; padding: 5pt 0; border-bottom: 1px dotted var(--linha); }
+  .sumario li::before { content: counter(item); color: var(--marca); font-weight: 700; width: 14pt; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin: 6pt 0 12pt; }
+  .cartao { border: 1px solid var(--linha); border-radius: 6px; padding: 8pt 10pt; break-inside: avoid; }
+  .cartao h4 { margin: 0 0 3pt; font-size: 10.5pt; }
+  .cartao p { margin: 0; color: var(--suave); font-size: 9.5pt; }
+  .problema { break-inside: avoid; margin-bottom: 12pt; }
+  .problema h3 { margin-top: 0; }
+  .suave { color: var(--suave); }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<div class="capa">
+  <div class="topo">
+    <p class="produto">StockFlow</p>
+    <h1>Manual de instalação local</h1>
+    <p class="sub">Como instalar, usar no dia a dia, fazer backup e resolver problemas do StockFlow rodando em um computador da própria empresa, sem depender de nuvem.</p>
+  </div>
+  <div class="rodape">
+    <span>Pezão Sound — Controle de estoque</span>
+    <span>Versão do manual: dezembro de 2026</span>
+  </div>
+</div>
+
+<section>
+  <h2>Sumário</h2>
+  <div class="sumario">
+    <ol>
+      <li>O que vai ser instalado</li>
+      <li>Antes de começar</li>
+      <li>Instalar o Docker Desktop</li>
+      <li>Copiar o pacote do StockFlow</li>
+      <li>Configurar o arquivo .env</li>
+      <li>Instalar o StockFlow</li>
+      <li>Primeiro acesso</li>
+      <li>Uso no dia a dia</li>
+      <li>Configurar o envio de e-mail (Gmail)</li>
+      <li>Backup e restauração</li>
+      <li>Atualizar para uma nova versão</li>
+      <li>Problemas comuns</li>
+      <li>Desinstalar</li>
+      <li>Referência rápida</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+    <h2><span class="num">1</span>O que vai ser instalado</h2>
+    <p>O StockFlow roda dentro do <strong>Docker Desktop</strong>, um programa gratuito que executa sistemas em "containers" isolados. Assim, nada precisa ser instalado diretamente no Windows além do próprio Docker Desktop. São três partes:</p>
+    <div class="grade">
+      <div class="cartao"><h4>Banco de dados</h4><p>MySQL 8. Guarda produtos, movimentações, usuários e demais cadastros.</p></div>
+      <div class="cartao"><h4>Servidor (backend)</h4><p>Aplica as regras do sistema, envia os e-mails e guarda as imagens dos produtos no disco.</p></div>
+      <div class="cartao"><h4>Telas (frontend)</h4><p>O site que você abre no navegador, em <code>http://localhost</code>.</p></div>
+      <div class="cartao"><h4>Seus dados</h4><p>Ficam no próprio computador. Nada é enviado para a internet, exceto os e-mails do sistema.</p></div>
+    </div>
+    <p>O pacote de instalação já traz tudo pronto. Depois do Docker Desktop instalado, a instalação do StockFlow <strong>não precisa de internet</strong>.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Antes de começar</h2>
+  <h3>Requisitos do computador</h3>
+  <table>
+    <tr><th>Item</th><th>Mínimo</th><th>Recomendado</th></tr>
+    <tr><td>Sistema</td><td>Windows 10 64 bits (versão 22H2)</td><td>Windows 11</td></tr>
+    <tr><td>Memória (RAM)</td><td>8 GB</td><td>16 GB</td></tr>
+    <tr><td>Espaço livre em disco</td><td>10 GB</td><td>20 GB ou mais (o banco e as imagens crescem com o uso)</td></tr>
+    <tr><td>Processador</td><td colspan="2">64 bits, com virtualização ativada (ver abaixo)</td></tr>
+  </table>
+  <p>O StockFlow em si usa cerca de 1 GB de memória. O restante fica para o Windows e para o Docker Desktop.</p>
+
+  <h3>Virtualização ativada</h3>
+  <p>O Docker Desktop precisa que a virtualização do processador esteja ligada. Para conferir:</p>
+  <ol class="passos">
+    <li>Abra o <strong>Gerenciador de Tarefas</strong> (<span class="tecla">Ctrl</span> + <span class="tecla">Shift</span> + <span class="tecla">Esc</span>).</li>
+    <li>Vá na aba <strong>Desempenho</strong> e clique em <strong>CPU</strong>.</li>
+    <li>Procure <strong>Virtualização: Habilitado</strong>, no canto inferior direito.</li>
+  </ol>
+  <div class="caixa atencao"><strong>Se aparecer "Desabilitado"</strong>A virtualização precisa ser ligada na BIOS/UEFI do computador (opção com nome como "Intel VT-x", "AMD-V" ou "SVM Mode"). Esse ajuste varia de fabricante para fabricante; se não souber fazer, peça ajuda ao técnico de informática.</div>
+
+  <h3>O que ter em mãos</h3>
+  <ul>
+    <li>O pacote <code>stockflow-cliente.tar.gz</code> (cerca de 500 MB), entregue pela equipe do StockFlow.</li>
+    <li>Uma conta de administrador do Windows, para instalar o Docker Desktop.</li>
+    <li><strong>Opcional, mas recomendado:</strong> uma conta de e-mail (por exemplo, Gmail) para o sistema enviar a recuperação de senha e os convites de usuário. Veja o capítulo 9.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Instalar o Docker Desktop</h2>
+  <p>Este passo é feito uma única vez e precisa de internet.</p>
+  <ol class="passos">
+    <li>No navegador, acesse <strong>docker.com/products/docker-desktop</strong> e baixe o <strong>Docker Desktop para Windows</strong>.</li>
+    <li>Execute o instalador. Quando ele perguntar, deixe marcada a opção <strong>Use WSL 2 instead of Hyper-V</strong> (usar WSL 2).</li>
+    <li>Ao terminar, <strong>reinicie o computador</strong>.</li>
+    <li>Abra o <strong>Docker Desktop</strong> pelo menu Iniciar. Aceite os termos de uso. Se ele pedir para atualizar o WSL, aceite e aguarde.</li>
+    <li>Não é preciso criar conta nem fazer login no Docker: se aparecer essa tela, clique em <strong>Skip</strong> (pular).</li>
+    <li>Espere o ícone da baleia, ao lado do relógio do Windows, parar de se mover. A parte de baixo da janela do Docker deve mostrar <strong>Engine running</strong>.</li>
+  </ol>
+
+  <h3>Fazer o Docker abrir junto com o Windows</h3>
+  <p>Para o StockFlow ficar disponível sempre que o computador for ligado:</p>
+  <ol class="passos">
+    <li>No Docker Desktop, clique na engrenagem (<strong>Settings</strong>), no topo da janela.</li>
+    <li>Em <strong>General</strong>, marque <strong>Start Docker Desktop when you sign in to your computer</strong>.</li>
+    <li>Clique em <strong>Apply</strong>.</li>
+  </ol>
+  <div class="caixa dica"><strong>Licença</strong>O Docker Desktop é gratuito para pequenas empresas (menos de 250 funcionários e faturamento anual abaixo de 10 milhões de dólares).</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Copiar o pacote do StockFlow</h2>
+  <ol class="passos">
+    <li>Crie a pasta <code>C:\StockFlow</code>.</li>
+    <li>Copie o arquivo <code>stockflow-cliente.tar.gz</code> para dentro dela.</li>
+    <li>Extraia o arquivo:
+      <ul>
+        <li><strong>Windows 11:</strong> clique com o botão direito no arquivo → <strong>Extrair tudo</strong>.</li>
+        <li><strong>Windows 10:</strong> abra o menu Iniciar, digite <strong>PowerShell</strong>, abra e execute os comandos abaixo:</li>
+      </ul>
+      <span class="cmd">cd C:\StockFlow
+tar -xzf stockflow-cliente.tar.gz</span>
+    </li>
+    <li>Abra a pasta <code>C:\StockFlow\stockflow-cliente</code>. Ela deve ter estes arquivos:</li>
+  </ol>
+  <table>
+    <tr><th>Arquivo</th><th>Para que serve</th></tr>
+    <tr><td><code>instalar.bat</code></td><td>Instala o StockFlow (capítulo 6)</td></tr>
+    <tr><td><code>iniciar.bat</code> / <code>parar.bat</code></td><td>Liga e desliga o sistema</td></tr>
+    <tr><td><code>backup.bat</code></td><td>Copia o banco de dados e as imagens para a pasta <code>backups</code></td></tr>
+    <tr><td><code>redefinir-senha-admin.bat</code></td><td>Volta a senha do administrador para a inicial, caso ela seja esquecida</td></tr>
+    <tr><td><code>.env.example</code></td><td>Modelo das configurações (senhas, e-mail)</td></tr>
+    <tr><td><code>imagens.tar.gz</code></td><td>O sistema em si (não abra nem altere)</td></tr>
+    <tr><td>Demais arquivos</td><td>Usados internamente pela instalação. Não apague.</td></tr>
+  </table>
+  <div class="caixa atencao"><strong>Evite pastas sincronizadas</strong>Não instale dentro de pastas do OneDrive, Google Drive ou Dropbox. Use <code>C:\StockFlow</code> como sugerido.</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Configurar o arquivo .env</h2>
+  <p>O arquivo <code>.env</code> guarda as senhas e configurações desta instalação. Ele é criado automaticamente na primeira vez em que você roda o <code>instalar.bat</code> (capítulo 6) e abre no Bloco de Notas. Preencha assim:</p>
+  <table>
+    <tr><th style="width:32%">Configuração</th><th>O que colocar</th></tr>
+    <tr><td><code>PORTA</code></td><td>Deixe <code>80</code>. Só troque se o capítulo 12 indicar.</td></tr>
+    <tr><td><code>URL_SISTEMA</code></td><td>Endereço usado nos links dos e-mails. Deixe <code>http://localhost</code> se o sistema for usado só neste computador. Se outros computadores forem acessar, veja o capítulo 8.</td></tr>
+    <tr><td><code>MYSQL_ROOT_PASSWORD</code></td><td>Uma senha forte para o administrador do banco. Use letras e números, <strong>sem espaços</strong> e sem os caracteres <code>"</code> <code>'</code> <code>$</code> <code>#</code>.</td></tr>
+    <tr><td><code>MYSQL_PASSWORD</code></td><td>Outra senha forte, nas mesmas regras, para o sistema acessar o banco.</td></tr>
+    <tr><td><code>JWT_SECRET</code></td><td>Um texto aleatório com <strong>pelo menos 64 caracteres</strong> (letras e números). É a chave que protege os logins. Basta digitar uma sequência longa e sem sentido.</td></tr>
+    <tr><td><code>MAIL_HOST</code>, <code>MAIL_PORT</code>, <code>MAIL_USERNAME</code>, <code>MAIL_PASSWORD</code>, <code>MAIL_FROM</code></td><td>Conta que envia os e-mails do sistema. Pode deixar em branco por enquanto e configurar depois (capítulo 9).</td></tr>
+  </table>
+  <div class="caixa atencao"><strong>Guarde estas senhas</strong>Anote as senhas do <code>.env</code> em um lugar seguro. Elas são necessárias para restaurar um backup. Depois da instalação, <strong>não troque</strong> <code>MYSQL_ROOT_PASSWORD</code> nem <code>MYSQL_PASSWORD</code>: o banco já foi criado com elas.</div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Instalar o StockFlow</h2>
+  <ol class="passos">
+    <li>Confira se o Docker Desktop está aberto e mostrando <strong>Engine running</strong>.</li>
+    <li>Na pasta <code>C:\StockFlow\stockflow-cliente</code>, dê dois cliques em <strong>instalar.bat</strong>.</li>
+    <li>Na primeira vez, ele cria o <code>.env</code> e abre o Bloco de Notas. Preencha conforme o capítulo 5, <strong>salve</strong> (<span class="tecla">Ctrl</span> + <span class="tecla">S</span>) e feche o Bloco de Notas.</li>
+    <li>Dê dois cliques em <strong>instalar.bat</strong> de novo.</li>
+    <li>Aguarde. Carregar o sistema leva alguns minutos. Ao final aparece <strong>"StockFlow instalado"</strong>.</li>
+    <li>Espere mais <strong>1 a 2 minutos</strong> (na primeira vez o banco de dados é criado) e abra <strong>http://localhost</strong> no navegador.</li>
+  </ol>
+  <div class="caixa dica"><strong>Se o Windows perguntar sobre o firewall</strong>Ao instalar, o Windows pode pedir permissão para o Docker usar a rede. Clique em <strong>Permitir acesso</strong>, principalmente se outros computadores forem usar o sistema.</div>
+  <p class="suave">O <code>instalar.bat</code> só precisa ser usado na instalação e nas atualizações (capítulo 11). No dia a dia, use <code>iniciar.bat</code> e <code>parar.bat</code>.</p>
+</section>
+
+<section>
+  <h2><span class="num">7</span>Primeiro acesso</h2>
+  <p>O sistema começa vazio: só com o usuário administrador, as permissões, as unidades de medida (unidade, par, metro) e as categorias padrão (Som Automotivo, Baterias, Cabos e Conectores, Iluminação, Materiais de capa, Acessórios elétricos, Outros).</p>
+  <ol class="passos">
+    <li>Abra <strong>http://localhost</strong> e entre com:
+      <table>
+        <tr><td style="width:30%">E-mail</td><td><code>adm@email.com</code></td></tr>
+        <tr><td>Senha</td><td><code>senha</code></td></tr>
+      </table>
+    </li>
+    <li><strong>Troque a senha imediatamente:</strong> clique no seu nome, no canto superior direito, e escolha <strong>Alterar senha</strong>.</li>
+    <li>Cadastre os funcionários em <strong>Usuários</strong>. Ao criar um usuário, você pode definir a senha dele na hora, ou deixar o sistema enviar um e-mail para ele mesmo criar a senha (só funciona com o e-mail configurado, capítulo 9).</li>
+    <li>Cadastre os produtos em <strong>Produtos</strong>. A quantidade em estoque informada no cadastro já gera a movimentação de entrada inicial.</li>
+  </ol>
+  <div class="caixa atencao"><strong>A senha inicial é a mesma em todas as instalações</strong>Enquanto ela não for trocada, qualquer pessoa que conheça o StockFlow consegue entrar como administrador.</div>
+</section>
+
+<section>
+  <h2><span class="num">8</span>Uso no dia a dia</h2>
+  <h3>Ligar e desligar</h3>
+  <table>
+    <tr><th>Ação</th><th>Como</th></tr>
+    <tr><td>Ligar o sistema</td><td>Normalmente não é preciso: com o Docker Desktop abrindo junto com o Windows (capítulo 3), o StockFlow volta sozinho. Se precisar, dê dois cliques em <code>iniciar.bat</code>.</td></tr>
+    <tr><td>Desligar o sistema</td><td>Dê dois cliques em <code>parar.bat</code>. Desligar o computador normalmente também é seguro.</td></tr>
+    <tr><td>Abrir o sistema</td><td>No navegador, <strong>http://localhost</strong>. Vale criar um atalho na área de trabalho ou nos favoritos.</td></tr>
+  </table>
+
+  <h3>Usar em outros computadores da loja</h3>
+  <p>Outros computadores e celulares da <strong>mesma rede</strong> podem usar o sistema, sem instalar nada neles:</p>
+  <ol class="passos">
+    <li>No computador onde o StockFlow está instalado, abra o PowerShell e digite <code>ipconfig</code>. Anote o <strong>Endereço IPv4</strong> (por exemplo, <code>192.168.0.10</code>).</li>
+    <li>Nos outros computadores, abra <strong>http://192.168.0.10</strong> (com o IP anotado).</li>
+    <li>No <code>.env</code>, troque <code>URL_SISTEMA</code> para esse endereço (<code>URL_SISTEMA=http://192.168.0.10</code>) e rode <code>iniciar.bat</code>. Assim, os links dos e-mails funcionam em qualquer computador.</li>
+  </ol>
+  <div class="caixa dica"><strong>IP fixo</strong>O IP do computador pode mudar quando o roteador reinicia. Peça para quem cuida da rede reservar um IP fixo para o computador do StockFlow.</div>
+</section>
+
+<section>
+  <h2><span class="num">9</span>Configurar o envio de e-mail (Gmail)</h2>
+  <p>O e-mail é usado para: <strong>recuperação de senha</strong> ("Esqueci minha senha"), <strong>convite de novos usuários</strong> e <strong>reset de senha</strong> feito pelo administrador. Sem e-mail configurado, o resto do sistema funciona normalmente.</p>
+  <h3>Criar uma senha de app no Gmail</h3>
+  <p>O Gmail não aceita a senha normal da conta em sistemas como o StockFlow. É preciso uma <strong>senha de app</strong>:</p>
+  <ol class="passos">
+    <li>Use uma conta Gmail da empresa (de preferência criada só para isso, como <code>estoque.suaempresa@gmail.com</code>).</li>
+    <li>Ative a <strong>Verificação em duas etapas</strong> em <strong>myaccount.google.com/security</strong>. Ela é obrigatória para ter senha de app.</li>
+    <li>Acesse <strong>myaccount.google.com/apppasswords</strong>, dê o nome <strong>StockFlow</strong> e clique em <strong>Criar</strong>.</li>
+    <li>Copie a senha de 16 letras que aparecer (sem os espaços).</li>
+  </ol>
+  <h3>Preencher no .env</h3>
+  <span class="cmd">MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=estoque.suaempresa@gmail.com
+MAIL_PASSWORD=senhadeappde16letras
+MAIL_FROM=estoque.suaempresa@gmail.com</span>
+  <p>Salve o <code>.env</code> e dê dois cliques em <code>iniciar.bat</code> para aplicar. Para testar, use "Esqueci minha senha" na tela de login com o e-mail de um usuário cadastrado.</p>
+  <div class="caixa dica"><strong>Outros provedores</strong>Outlook/Hotmail: <code>MAIL_HOST=smtp-mail.outlook.com</code>, porta <code>587</code>. Para e-mail próprio do domínio da empresa, peça os dados de SMTP ao provedor.</div>
+</section>
+
+<section>
+  <h2><span class="num">10</span>Backup e restauração</h2>
+  <p>Os dados ficam guardados pelo Docker neste computador. Se o disco estragar, eles se perdem. Por isso, <strong>faça backup com frequência</strong> (pelo menos uma vez por semana) e guarde a cópia <strong>fora deste computador</strong> (pen drive, HD externo ou nuvem).</p>
+  <h3>Fazer backup</h3>
+  <ol class="passos">
+    <li>Com o sistema ligado, dê dois cliques em <code>backup.bat</code>.</li>
+    <li>Ao terminar, ele mostra a pasta criada, por exemplo <code>backups\2026-12-03_1830</code>, com:
+      <ul>
+        <li><code>banco.sql</code>: todos os cadastros e movimentações;</li>
+        <li><code>arquivos</code>: imagens dos produtos e notas fiscais anexadas.</li>
+      </ul>
+    </li>
+    <li>Copie essa pasta para fora do computador. Guarde também uma cópia do arquivo <code>.env</code>.</li>
+  </ol>
+  <h3>Restaurar um backup</h3>
+  <p>Use apenas quando precisar recuperar os dados (por exemplo, em um computador novo, depois de instalar o StockFlow seguindo os capítulos 3 a 6, com o <strong>mesmo .env</strong> do backup). No PowerShell, dentro da pasta <code>C:\StockFlow\stockflow-cliente</code>, troque <code>PASTA</code> pelo nome da pasta do backup e execute um comando por vez:</p>
+  <span class="cmd">docker compose cp backups\PASTA\banco.sql mysql:/tmp/banco.sql</span>
+  <span class="cmd">docker compose exec mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" stockflow &lt; /tmp/banco.sql'</span>
+  <span class="cmd">docker compose cp backups\PASTA\arquivos\. backend:/data/arquivos</span>
+  <div class="caixa atencao"><strong>A restauração substitui os dados atuais</strong>Tudo o que foi cadastrado depois do backup é perdido. Na dúvida, faça um backup do estado atual antes de restaurar.</div>
+</section>
+
+<section>
+  <h2><span class="num">11</span>Atualizar para uma nova versão</h2>
+  <p>Quando a equipe do StockFlow enviar uma versão nova, os dados existentes são mantidos:</p>
+  <ol class="passos">
+    <li>Faça um <strong>backup</strong> (capítulo 10).</li>
+    <li>Extraia o novo pacote em uma pasta temporária.</li>
+    <li>Copie todos os arquivos dela para <code>C:\StockFlow\stockflow-cliente</code>, substituindo os antigos. <strong>Não substitua o seu <code>.env</code></strong> (o pacote novo traz só o <code>.env.example</code>).</li>
+    <li>Dê dois cliques em <code>instalar.bat</code>. Ele carrega a versão nova e reinicia o sistema.</li>
+  </ol>
+  <p class="suave">Se a versão nova exigir algum passo extra (por exemplo, uma mudança no banco de dados), a equipe enviará instruções junto com o pacote.</p>
+</section>
+
+<section>
+  <h2><span class="num">12</span>Problemas comuns</h2>
+
+  <div class="problema">
+    <h3>"Docker não encontrado" ao rodar um .bat</h3>
+    <p>O Docker Desktop não está instalado ou não está aberto. Abra o Docker Desktop, espere aparecer <strong>Engine running</strong> e tente de novo.</p>
+  </div>
+
+  <div class="problema">
+    <h3>O Docker Desktop não abre ou fala em virtualização / WSL</h3>
+    <p>Confira se a virtualização está ativada (capítulo 2). Se ele pedir para atualizar o WSL, abra o PowerShell <strong>como administrador</strong> e execute:</p>
+    <span class="cmd">wsl --update</span>
+    <p>Depois, reinicie o computador.</p>
+  </div>
+
+  <div class="problema">
+    <h3>http://localhost não abre</h3>
+    <ul>
+      <li>Logo após instalar ou ligar o computador, aguarde 1 a 2 minutos: o sistema demora um pouco para subir.</li>
+      <li>Confira se o Docker Desktop está aberto. Na aba <strong>Containers</strong>, o grupo <strong>stockflow</strong> deve estar verde (rodando). Se não estiver, rode <code>iniciar.bat</code>.</li>
+      <li>Se o <code>instalar.bat</code> ou o <code>iniciar.bat</code> mostrou um erro com <strong>"port is already allocated"</strong> ou <strong>"porta já em uso"</strong>, outro programa está usando a porta 80. No <code>.env</code>, troque para <code>PORTA=8080</code> e <code>URL_SISTEMA=http://localhost:8080</code>, rode <code>iniciar.bat</code> e acesse <strong>http://localhost:8080</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="problema">
+    <h3>Outros computadores não conseguem acessar</h3>
+    <ul>
+      <li>Confira se estão na mesma rede (mesmo Wi-Fi ou cabo) e se o IP está certo (capítulo 8).</li>
+      <li>O Firewall do Windows pode estar bloqueando. Em <strong>Firewall do Windows Defender → Permitir um aplicativo</strong>, libere o <strong>Docker Desktop Backend</strong> para redes privadas.</li>
+    </ul>
+  </div>
+
+  <div class="problema">
+    <h3>Esqueci a senha do administrador</h3>
+    <p><strong>Com e-mail configurado:</strong> use "Esqueci minha senha" na tela de login.</p>
+    <p><strong>Sem e-mail configurado:</strong> dê dois cliques em <code>redefinir-senha-admin.bat</code>. A senha do <code>adm@email.com</code> volta a ser <code>senha</code>. Entre e troque a senha em seguida (capítulo 7).</p>
+    <p class="suave">Para outros usuários, o administrador usa <strong>Resetar senha</strong> na tela de Usuários (envia um link por e-mail) ou edita o usuário e define uma senha nova.</p>
+  </div>
+
+  <div class="problema">
+    <h3>O e-mail de recuperação não chega</h3>
+    <ul>
+      <li>Veja a caixa de spam.</li>
+      <li>Confira os dados do capítulo 9. No Gmail, a senha precisa ser a <strong>senha de app</strong>, não a senha normal da conta.</li>
+      <li>Depois de alterar o <code>.env</code>, rode <code>iniciar.bat</code> para aplicar.</li>
+      <li>Para ver a mensagem de erro do envio, rode no PowerShell, dentro da pasta do StockFlow:</li>
+    </ul>
+    <span class="cmd">docker compose logs backend --tail 50</span>
+  </div>
+
+  <div class="problema">
+    <h3>O computador ficou lento ou sem espaço</h3>
+    <p>Confira o espaço livre no disco <code>C:</code>. No Docker Desktop, em <strong>Settings → Resources</strong>, dá para limitar quanto de memória ele usa (4 GB costumam bastar para o StockFlow).</p>
+  </div>
+
+  <div class="caixa dica"><strong>Precisa de ajuda?</strong>Ao pedir suporte, envie o resultado do comando <code>docker compose logs --tail 200</code>, executado no PowerShell dentro da pasta do StockFlow.</div>
+</section>
+
+<section>
+  <h2><span class="num">13</span>Desinstalar</h2>
+  <p>Para parar e remover o StockFlow <strong>mantendo os dados</strong> (é possível reinstalar depois e eles voltam):</p>
+  <span class="cmd">docker compose down</span>
+  <p>Para remover <strong>tudo, inclusive os dados</strong>:</p>
+  <span class="cmd">docker compose down -v</span>
+  <div class="caixa atencao"><strong>O comando com -v apaga todos os dados de forma definitiva</strong>Produtos, movimentações, usuários e imagens são excluídos. Faça um backup antes (capítulo 10).</div>
+  <p>Os dois comandos são executados no PowerShell, dentro da pasta <code>C:\StockFlow\stockflow-cliente</code>. Depois, se quiser, desinstale o Docker Desktop pelas Configurações do Windows.</p>
+
+  <section class="continua">
+    <h2><span class="num">14</span>Referência rápida</h2>
+    <table>
+      <tr><th>Preciso...</th><th>Faça</th></tr>
+      <tr><td>Abrir o sistema</td><td><strong>http://localhost</strong> no navegador</td></tr>
+      <tr><td>Ligar / desligar</td><td><code>iniciar.bat</code> / <code>parar.bat</code></td></tr>
+      <tr><td>Fazer backup</td><td><code>backup.bat</code> e copiar a pasta <code>backups</code> para fora do computador</td></tr>
+      <tr><td>Mudar senha, e-mail ou porta</td><td>Editar o <code>.env</code> e rodar <code>iniciar.bat</code></td></tr>
+      <tr><td>Recuperar a senha do administrador</td><td><code>redefinir-senha-admin.bat</code> (a senha volta a ser <code>senha</code>)</td></tr>
+      <tr><td>Atualizar de versão</td><td>Backup, copiar os arquivos novos (sem trocar o <code>.env</code>) e rodar <code>instalar.bat</code></td></tr>
+      <tr><td>Login inicial</td><td><code>adm@email.com</code> / <code>senha</code></td></tr>
+    </table>
+  </section>
+</section>
+
+</div>
+</body>
+</html>

@@ -43,6 +43,7 @@ resource "local_file" "ansible_app_vars" {
     mail_password     = var.mail_password
     mail_from         = var.mail_from
     otel_endpoint_ip  = var.otel_endpoint_ip
+    redis_host        = aws_elasticache_cluster.redis.cache_nodes[0].address
     vpc_cidr          = var.vpc_cidr
   })
 }

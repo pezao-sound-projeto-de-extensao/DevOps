@@ -333,6 +333,15 @@ resource "aws_network_acl" "db" {
     to_port    = 3306
   }
 
+  ingress {
+    rule_no    = 110
+    protocol   = "tcp"
+    action     = "allow"
+    cidr_block = var.vpc_cidr
+    from_port  = 6379
+    to_port    = 6379
+  }
+
   egress {
     rule_no    = 120
     protocol   = "tcp"
