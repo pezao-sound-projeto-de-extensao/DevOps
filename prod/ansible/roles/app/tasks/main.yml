@@ -24,12 +24,14 @@
     src: nginx.conf.j2
     dest: /opt/app/nginx/default.conf
     mode: "0644"
+  register: nginx_conf
 
 - name: Renderizar configuração do Fluent Bit
   ansible.builtin.template:
     src: fluent-bit.conf.j2
     dest: /opt/app/fluent-bit/fluent-bit.conf
     mode: "0644"
+  register: fluent_bit_conf
 
 - name: Login no ECR
   ansible.builtin.shell: >
@@ -38,6 +40,13 @@
 
 - name: Deploy da stack no swarm
   ansible.builtin.command: docker stack deploy --with-registry-auth --prune -c /opt/app/docker-compose.yml stockflow
+
+- name: Recriar os serviços cuja config mudou
+  ansible.builtin.command: docker service update --force stockflow_{{ item.service }}
+  loop:
+    - {service: nginx, changed: "{{ nginx_conf.changed }}"}
+    - {service: fluent-bit, changed: "{{ fluent_bit_conf.changed }}"}
+  when: item.changed | bool
 
 - name: Esperar back ficar disponível
   ansible.builtin.uri:

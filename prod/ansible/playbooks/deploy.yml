@@ -25,6 +25,10 @@
   tasks:
     - name: Iniciar swarm
       ansible.builtin.command: docker swarm init --advertise-addr {{ ansible_host }}
+      # Reexecução: o nó já é manager
+      register: swarm_init
+      failed_when: swarm_init.rc != 0 and 'already part of a swarm' not in swarm_init.stderr
+      changed_when: swarm_init.rc == 0
 
     - name: Token de worker
       ansible.builtin.command: docker swarm join-token -q worker
@@ -42,6 +46,10 @@
       ansible.builtin.command: >
         docker swarm join --token {{ hostvars[manager].worker_token.stdout }}
         {{ hostvars[manager].ansible_host }}:2377
+      # Reexecução: o nó já é worker
+      register: swarm_join
+      failed_when: swarm_join.rc != 0 and 'already part of a swarm' not in swarm_join.stderr
+      changed_when: swarm_join.rc == 0
 
 - name: Configurar o Fluent Bit nos nós web
   hosts: web

@@ -1,12 +1,25 @@
+otel_exporter {
+    endpoint {{ otel_endpoint_ip }}:4317;
+}
+otel_service_name nginx;
+otel_resource_attr host.name {{ inventory_hostname }}-{{ az }};
+otel_trace on;
+otel_trace_context propagate;
+
+# DNS do swarm em runtime: sem isso o nginx morre no start se o "app" ainda não existe (deploy pausava)
+resolver 127.0.0.11 valid=10s ipv6=off;
+
 upstream backend {
-    server app:8080;
+    zone backend 64k;
+    server app:8080 resolve;
 }
 
 log_format json_combined escape=json
   '{"time_local":"$time_local","remote_addr":"$remote_addr",'
   '"request_method":"$request_method","request_uri":"$request_uri",'
   '"status":$status,"body_bytes_sent":$body_bytes_sent,'
-  '"http_user_agent":"$http_user_agent","request_time":$request_time}';
+  '"http_user_agent":"$http_user_agent","request_time":$request_time,'
+  '"upstream_status":"$upstream_status","trace_id":"$otel_trace_id"}';
 
 server {
     listen 80;
