@@ -49,6 +49,7 @@ services:
       JAVA_TOOL_OPTIONS: "-javaagent:/otel/opentelemetry-javaagent.jar"
       OTEL_SERVICE_NAME: app
       OTEL_EXPORTER_OTLP_ENDPOINT: "http://{{ otel_endpoint_ip }}:4318"
+      OTEL_LOGS_EXPORTER: none # logs vão pelo Fluent Bit; o receiver OTLP não tem saída de logs (404)
       OTEL_RESOURCE_ATTRIBUTES: "host.name={{ inventory_hostname }}-{{ az }},cloud.availability_zone={{ az }},service.instance.id={{ inventory_hostname }}-{{ az }}-{% raw %}{{.Task.Slot}}{% endraw %}"
       OTEL_INSTRUMENTATION_JDBC_EXPERIMENTAL_SQLCOMMENTER_ENABLED: "true"
       OTEL_JAVAAGENT_EXTENSIONS: /otel/pyroscope-otel-javaagent-extension.jar
@@ -79,7 +80,8 @@ services:
       replicas: 2
 
   nginx:
-    image: nginx:alpine
+    image: nginx:alpine-otel
+    command: ["nginx", "-g", "load_module modules/ngx_otel_module.so; daemon off;"]
     ports:
       - target: 80
         published: 80

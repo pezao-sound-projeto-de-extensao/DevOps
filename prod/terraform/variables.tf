@@ -13,7 +13,7 @@ variable "vpc_name" {
 variable "vpc_cidr" {
   type        = string
   description = "CIDR da VPC"
-  default     = "10.0.0.0/22"
+  default     = "10.0.0.0/21"
 }
 
 variable "public_subnet_1_cidr" {
@@ -229,9 +229,9 @@ variable "rds_long_query_time" {
 }
 
 variable "otel_endpoint_ip" {
-  description = "IP privado fixo da EC2 de observabilidade (private_ip no repo de observabilidade). Destino do Fluent Bit e do OTel Agent."
+  description = "IP privado fixo da EC2 de observabilidade, na subnet dedicada 10.0.4.0/25 criada pelo repo de observabilidade (private_ip lá). Destino do Fluent Bit e do OTel Agent."
   type        = string
-  default     = "10.0.2.120"
+  default     = "10.0.4.10"
 }
 
 variable "cache_node_type" {
